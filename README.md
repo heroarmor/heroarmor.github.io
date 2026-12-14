@@ -7,6 +7,8 @@ Personal website of Kangqi (Amos) Zhang, built with the [al-folio](https://githu
 - Bio and news settings: `_pages/about.md`
 - News items: `_news/`
 - Publications: `_bibliography/papers.bib` (`selected = {true}` puts a paper on the home page)
+  - Each entry also gets its own page at `/publications/<key>/` (`_layouts/publication.html`), which the title in the list links to; it shows the `abstract` and the BibTeX citation.
+  - `cite_author = {...}` gives the full author list for the citation when `author` is shortened on the page (large collaborations).
 - CV page: `_data/cv.yml`; PDF CV: `assets/pdf/cv.pdf`
 - Projects: `_projects/`
 - Social links: `_data/socials.yml`

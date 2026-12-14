@@ -1,0 +1,82 @@
+---
+layout: page
+lang: en
+translations:
+  en: /publications/
+  de: /de/publications/
+_styles: >
+  .pub-authors { font-size: 1.05rem; margin-bottom: 0.25rem; }
+  .pub-venue { color: var(--global-text-color-light); margin-bottom: 0.75rem; }
+  .pub-note { color: var(--global-text-color-light); font-size: 0.85rem; }
+  .pub-links { margin-bottom: 1.5rem; }
+  .pub-links a { display: inline-block; margin: 0 0.4rem 0.4rem 0; padding: 0.15rem 0.9rem; font-size: 0.8rem;
+    color: var(--global-text-color); border: 1px solid var(--global-text-color); border-radius: 0.25rem; }
+  .pub-links a:hover { color: var(--global-theme-color); border-color: var(--global-theme-color); text-decoration: none; }
+  .pub-section { margin-top: 1.5rem; }
+  .pub-section p { text-align: justify; }
+  @media (max-width: 576px) { .pub-section p { text-align: left; } }
+  .pub-section pre, .pub-section pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+---
+{%- comment -%}
+  The page of one publication. jekyll-scholar renders this file once for every entry in
+  _bibliography/papers.bib (scholar.details_layout / details_permalink in _config.yml), at
+  /publications/<key>/; the titles in the publication lists (_layouts/bib.liquid) link here.
+  page.entry holds the entry's fields.
+{%- endcomment -%}
+{%- assign e = page.entry -%}
+
+<p class="pub-authors">
+  {%- for author in e.author_array -%}
+    {%- assign author_last_name = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+    {%- assign author_last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+    {%- assign author_is_self = false -%}
+    {%- if site.scholar.last_name contains author_last_name and site.scholar.first_name contains author.first -%}
+      {%- assign author_is_self = true -%}
+    {%- endif -%}
+    {%- assign coauthor_url = null -%}
+    {%- assign clean_last_name = author_last_name | downcase | remove_accents -%}
+    {%- for coauthor in site.data.coauthors[clean_last_name] -%}
+      {%- if coauthor.firstname contains author.first -%}
+        {%- assign coauthor_url = coauthor.url -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- unless forloop.first -%}{%- if forloop.last %}, and {% else %}, {% endif -%}{%- endunless -%}
+    {%- if author_is_self -%}
+      <strong>{{ author.first }} {{ author_last_html }}</strong>
+    {%- elsif coauthor_url -%}
+      <a href="{{ coauthor_url }}">{{ author.first }} {{ author_last_html }}</a>
+    {%- else -%}
+      {{ author.first }} {{ author_last_html }}
+    {%- endif -%}
+  {%- endfor -%}
+</p>
+
+<p class="pub-venue">
+  <em>{{ e.booktitle | default: e.journal }}</em>, {{ e.year }}
+  {%- if e.author contains '*' %}<br><span class="pub-note">* Equal contribution</span>{% endif %}
+</p>
+
+<div class="pub-links">
+  {%- if e.arxiv %}<a href="https://arxiv.org/abs/{{ e.arxiv }}">arXiv</a>{% endif -%}
+  {%- if e.pdf -%}
+    {%- if e.pdf contains '://' %}<a href="{{ e.pdf }}">PDF</a>
+    {%- else %}<a href="{{ e.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>{% endif -%}
+  {%- endif -%}
+</div>
+
+{% if e.abstract %}
+  <div class="pub-section">
+    <h2>Abstract</h2>
+    <p>{{ e.abstract }}</p>
+  </div>
+{% endif %}
+
+<div class="pub-section">
+  <h2>Citation</h2>
+  {% highlight bibtex %}
+{{- e.bibtex | hideCustomBibtex -}}
+  {% endhighlight %}
+</div>
+
+<p class="pub-section"><a href="{{ '/publications/' | relative_url }}">&larr; All publications</a></p>

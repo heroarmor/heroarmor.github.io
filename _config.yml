@@ -365,7 +365,10 @@ scholar:
   join_strings: true
 
   details_dir: bibliography
-  details_link: Details
+  details_link: false # titles link to the paper pages instead (_layouts/bib.liquid)
+  # Each entry gets its own page at /publications/<key>/, rendered with _layouts/publication.html.
+  details_layout: publication.html
+  details_permalink: /publications/:key/
 
   query: "@*"
   group_by: year
