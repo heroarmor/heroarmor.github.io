@@ -17,16 +17,18 @@
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2026},
   arxiv     = {2609.32922},
+  pdf       = {https://arxiv.org/pdf/2609.32922},
   abstract  = {Matrix multiplications dominate the inference cost of modern transformer-based vision models, yet existing efficiency techniques such as post-training quantization and mixed-precision inference are largely limited to the small set of fixed-width formats (INT4, INT8, BF16, and FP16) supported by conventional accelerators. We revisit stochastic computing (SC) as a way to lift this constraint: viewed as a dense adaptive quantizer, SC controls precision by bit-stream length L rather than a fixed datapath, while each multiplication reduces to a single AND/XNOR gate. We build a GPU library that emulates SC matrix multiplication at scale, exposes stream lengths as first-class kernel arguments, and evaluates SC end-to-end on image classification, object detection and instance segmentation, class-conditional image generation, and visual world-model planning. On top of this substrate, we develop a dynamic per-row mixed-precision policy that assigns stream length per token or group at matched average budget, requires no retraining, and uses the same SC hardware across schedules. Across tasks, SC remains competitive with fixed-format INT quantization at matched bit budgets, while per-row mixed precision helps maintain accuracy at lower average stream lengths. These results provide software-level feasibility evidence that SC can serve as a dense-precision substrate for fine-grained mixed-precision inference on modern vision transformers.},
   selected  = {true}
 }
 
 @inproceedings{zhang2026turnrl,
   abbr      = {ICCAD},
-  title     = {TurnRL: Reinforcement-Learning Driven Turn-Restricted Adaptive Routing for Chiplet-Based System},
-  author    = {Zhang*, Kangqi and Wang*, J. and Dreslinski, Ronald and Bleier, Nathaniel},
+  title     = {TurnRL: Reinforcement-Learning Driven Turn-Restricted Adaptive Routing for Chiplet-Based Systems},
+  author    = {Zhang*, Kangqi and Wang*, Jiazhen and Dreslinski, Ronald and Bleier, Nathaniel},
   booktitle = {IEEE/ACM International Conference on Computer-Aided Design (ICCAD)},
   year      = {2026},
+  pdf       = {turnrl_iccad2026.pdf},
   selected  = {true}
 }
 
@@ -37,6 +39,18 @@
   booktitle = {IEEE/ACM International Symposium on Microarchitecture (MICRO)},
   year      = {2026},
   arxiv     = {2609.10970},
+  pdf       = {https://arxiv.org/pdf/2609.10970},
+  selected  = {true}
+}
+
+@article{zhang2026promptcrash,
+  abbr      = {arXiv},
+  title     = {Promptly Crashed: Systematic Crash Consistency Testing for LLM Agents},
+  author    = {Zhang, Kangqi and Ni, Wentao and Zhang, Hejia and Zhao, Jishen and Sun, Jinghan},
+  journal   = {arXiv preprint arXiv:2612.18011},
+  year      = {2026},
+  arxiv     = {2612.18011},
+  pdf       = {https://arxiv.org/pdf/2612.18011},
   selected  = {true}
 }
 
@@ -46,7 +60,8 @@
   author    = {Ni, Wentao and Cai, Hong and Lee, Mingu and Yu, Chihao and Yu, Zhongming and Zhang, Hejia and Zhang, Kangqi and Porikli, Fatih and Liu, Zhijian and Zhao, Jishen},
   journal   = {arXiv preprint arXiv:2611.00408},
   year      = {2026},
-  arxiv     = {2611.00408}
+  arxiv     = {2611.00408},
+  pdf       = {https://arxiv.org/pdf/2611.00408}
 }
 
 @article{ni2026doublep,
@@ -55,7 +70,8 @@
   author    = {Ni, Wentao and Zhang, Kangqi and Yu, Zhongming and Nelson, O. and Lee, M. and Cai, H. and Porikli, F. and Kim, J. and Liu, Zhijian and Zhao, Jishen},
   journal   = {arXiv preprint arXiv:2602.05191},
   year      = {2026},
-  arxiv     = {2602.05191}
+  arxiv     = {2602.05191},
+  pdf       = {https://arxiv.org/pdf/2602.05191}
 }
 
 @article{you2026frontierphysics,
@@ -64,7 +80,8 @@
   author    = {You, Bingran and Ke, Wenjun and {...} and Zhang, Kangqi and others},
   journal   = {arXiv preprint arXiv:2611.06910},
   year      = {2026},
-  arxiv     = {2611.06910}
+  arxiv     = {2611.06910},
+  pdf       = {https://arxiv.org/pdf/2611.06910}
 }
 
 @article{sun2026ale,
@@ -73,5 +90,6 @@
   author    = {Sun, Yiyou and Han, Xinyang and {...} and Zhang, Kangqi and others},
   journal   = {arXiv preprint arXiv:2606.05405},
   year      = {2026},
-  arxiv     = {2606.05405}
+  arxiv     = {2606.05405},
+  pdf       = {https://arxiv.org/pdf/2606.05405}
 }
