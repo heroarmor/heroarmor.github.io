@@ -392,6 +392,7 @@ filtered_bibtex_keywords:
     award_name,
     bibtex_show,
     blog,
+    cite_author,
     code,
     dimensions,
     eprint,
