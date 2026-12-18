@@ -84,7 +84,7 @@ cv:
           - Improved saturation injection rate by 35.9% and 33.3% on HexaMesh and MI300A-like topologies in gem5 Garnet, and reduced queuing and end-to-end latency by 20.1% and 8.8% on congested NAS-NPB workloads.
 
       - name: "Double-P: Hierarchical Top-P Sparse Attention for Long-Context LLMs"
-        summary: "Advisors: Prof. Jishen Zhao and Prof. Zhijian Liu."
+        summary: "Advisors: Prof. Jishen Zhao and Prof. Zhijian Liu. ICLR 2027."
         start_date: 2025-09
         end_date: 2026-01
         highlights:
