@@ -13,15 +13,15 @@
   selected  = {true}
 }
 
-@inproceedings{jin2026precision,
-  abbr      = {NeurIPS},
-  title     = {Precision As You Need: Stochastic Computing Is a Dense Adaptive Quantizer},
-  author    = {Jin*, Haoran and Zhang*, Kangqi and Yang, Jirong and Lyu, Barry and Ding, Qiuyi and Gao, Ruijie and Bleier, Nathaniel},
-  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+@inproceedings{jin2026fengshui,
+  abbr      = {MICRO},
+  title     = {Fengshui: Demystifying Chiplet Ecosystem and Bespoke Neural Network Accelerator Codesign},
+  author    = {Jin, Haoran and Yang, Jirong and Zhang, Zhiheng and Shin, Justin and Lyu, Barry and Zhang, Kangqi and Liu, Yunpeng and Bleier, Nathaniel},
+  booktitle = {IEEE/ACM International Symposium on Microarchitecture (MICRO)},
   year      = {2026},
-  arxiv     = {2609.32922},
-  pdf       = {https://arxiv.org/pdf/2609.32922},
-  abstract  = {Matrix multiplications dominate the inference cost of modern transformer-based vision models, yet existing efficiency techniques such as post-training quantization and mixed-precision inference are largely limited to the small set of fixed-width formats (INT4, INT8, BF16, and FP16) supported by conventional accelerators. We revisit stochastic computing (SC) as a way to lift this constraint: viewed as a dense adaptive quantizer, SC controls precision by bit-stream length L rather than a fixed datapath, while each multiplication reduces to a single AND/XNOR gate. We build a GPU library that emulates SC matrix multiplication at scale, exposes stream lengths as first-class kernel arguments, and evaluates SC end-to-end on image classification, object detection and instance segmentation, class-conditional image generation, and visual world-model planning. On top of this substrate, we develop a dynamic per-row mixed-precision policy that assigns stream length per token or group at matched average budget, requires no retraining, and uses the same SC hardware across schedules. Across tasks, SC remains competitive with fixed-format INT quantization at matched bit budgets, while per-row mixed precision helps maintain accuracy at lower average stream lengths. These results provide software-level feasibility evidence that SC can serve as a dense-precision substrate for fine-grained mixed-precision inference on modern vision transformers.},
+  arxiv     = {2609.10970},
+  pdf       = {https://arxiv.org/pdf/2609.10970},
+  abstract  = {Modern ML workloads, with stringent latency and energy constraints, are increasingly hard to run efficiently on homogeneous commodity hardware. We argue that operator-level disaggregation--tailoring microarchitecture, batching, and memory hierarchy to each operator--is essential to overcome these limitations, though the resulting highly bespoke accelerators incur prohibitive Non-Recurring Engineering (NRE) costs. Chiplet-based integration amortizes NRE across applications, but choosing which chiplets to build and how to compose them into accelerators is circularly dependent--a chiplet pool's value depends on the constructed accelerators, while accelerator quality is constrained by available chiplets. This paper introduces Fengshui, a chiplet ecosystem and accelerator co-design framework that jointly optimizes chiplet pool composition and bespoke application-specific integrated circuit (BASIC) design. Fengshui constructs BASICs through operator-level disaggregation, co-exploring chiplet and memory heterogeneity, tensor fusion, and pipeline/tensor/expert parallelism with place-and-route validation for physical implementability. With just 8 strategically selected chiplets, encompassing network switches, processing-in-memory units, and accelerators with diverse microarchitectures, Fengshui-generated BASICs achieve 48.5\%, 88.1\%, 93.0\%, and 97.8\% reductions in energy, energy-cost product (EC), energy-delay product (EDP), and energy-delay-cost product (EDPC) over homogeneous accelerators, while scoring within 4.1\% of unconstrained heterogeneous designs across diverse neural networks. For datacenter MoE and dense LLM serving, Fengshui reduces prefill energy and EC by up to 16.8\% and 28.7\%, respectively; for edge autonomous vehicle perception, it achieves 12.0\% energy and 23.6\% EC reductions under real-time latency constraints.},
   selected  = {true}
 }
 
@@ -36,15 +36,27 @@
   selected  = {true}
 }
 
-@inproceedings{jin2026fengshui,
-  abbr      = {MICRO},
-  title     = {Fengshui: Demystifying Chiplet Ecosystem and Bespoke Neural Network Accelerator Codesign},
-  author    = {Jin, Haoran and Yang, Jirong and Zhang, Zhiheng and Shin, Justin and Lyu, Barry and Zhang, Kangqi and Liu, Yunpeng and Bleier, Nathaniel},
-  booktitle = {IEEE/ACM International Symposium on Microarchitecture (MICRO)},
+@inproceedings{ni2026doublep,
+  abbr      = {ICLR},
+  title     = {Double-P: Hierarchical Top-P Sparse Attention for Long-Context LLMs},
+  author    = {Ni, Wentao and Zhang, Kangqi and Yu, Zhongming and Nelson, Oren and Lee, Mingu and Cai, Hong and Porikli, Fatih and Kim, Jongryool and Liu, Zhijian and Zhao, Jishen},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  arxiv     = {2602.05191},
+  pdf       = {https://arxiv.org/pdf/2602.05191},
+  abstract  = {As long-context inference becomes central to large language models (LLMs), attention over growing key-value caches emerges as a dominant decoding bottleneck, motivating sparse attention for scalable inference. Fixed-budget top-k sparse attention cannot adapt to heterogeneous attention distributions across heads and layers, whereas top-p sparse attention directly preserves attention mass and provides stronger accuracy guarantees. Existing top-p methods, however, fail to jointly optimize top-p accuracy, selection overhead, and sparse attention cost, which limits their overall efficiency. We present Double-P, a hierarchical sparse attention framework that optimizes all three stages. Double-P first performs coarse-grained top-p estimation at the cluster level using size-weighted centroids, then adaptively refines computation through a second top-p stage that allocates token-level attention only when needed. Across long-context benchmarks, Double-P consistently achieves near-zero accuracy drop, reducing attention computation overhead by up to 1.8x and delivers up to 1.3x end-to-end decoding speedup over state-of-the-art fixed-budget sparse attention methods.},
+  selected  = {true}
+}
+
+@inproceedings{jin2026precision,
+  abbr      = {NeurIPS},
+  title     = {Precision As You Need: Stochastic Computing Is a Dense Adaptive Quantizer},
+  author    = {Jin*, Haoran and Zhang*, Kangqi and Yang, Jirong and Lyu, Barry and Ding, Qiuyi and Gao, Ruijie and Bleier, Nathaniel},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2026},
-  arxiv     = {2609.10970},
-  pdf       = {https://arxiv.org/pdf/2609.10970},
-  abstract  = {Modern ML workloads, with stringent latency and energy constraints, are increasingly hard to run efficiently on homogeneous commodity hardware. We argue that operator-level disaggregation--tailoring microarchitecture, batching, and memory hierarchy to each operator--is essential to overcome these limitations, though the resulting highly bespoke accelerators incur prohibitive Non-Recurring Engineering (NRE) costs. Chiplet-based integration amortizes NRE across applications, but choosing which chiplets to build and how to compose them into accelerators is circularly dependent--a chiplet pool's value depends on the constructed accelerators, while accelerator quality is constrained by available chiplets. This paper introduces Fengshui, a chiplet ecosystem and accelerator co-design framework that jointly optimizes chiplet pool composition and bespoke application-specific integrated circuit (BASIC) design. Fengshui constructs BASICs through operator-level disaggregation, co-exploring chiplet and memory heterogeneity, tensor fusion, and pipeline/tensor/expert parallelism with place-and-route validation for physical implementability. With just 8 strategically selected chiplets, encompassing network switches, processing-in-memory units, and accelerators with diverse microarchitectures, Fengshui-generated BASICs achieve 48.5\%, 88.1\%, 93.0\%, and 97.8\% reductions in energy, energy-cost product (EC), energy-delay product (EDP), and energy-delay-cost product (EDPC) over homogeneous accelerators, while scoring within 4.1\% of unconstrained heterogeneous designs across diverse neural networks. For datacenter MoE and dense LLM serving, Fengshui reduces prefill energy and EC by up to 16.8\% and 28.7\%, respectively; for edge autonomous vehicle perception, it achieves 12.0\% energy and 23.6\% EC reductions under real-time latency constraints.},
+  arxiv     = {2609.32922},
+  pdf       = {https://arxiv.org/pdf/2609.32922},
+  abstract  = {Matrix multiplications dominate the inference cost of modern transformer-based vision models, yet existing efficiency techniques such as post-training quantization and mixed-precision inference are largely limited to the small set of fixed-width formats (INT4, INT8, BF16, and FP16) supported by conventional accelerators. We revisit stochastic computing (SC) as a way to lift this constraint: viewed as a dense adaptive quantizer, SC controls precision by bit-stream length L rather than a fixed datapath, while each multiplication reduces to a single AND/XNOR gate. We build a GPU library that emulates SC matrix multiplication at scale, exposes stream lengths as first-class kernel arguments, and evaluates SC end-to-end on image classification, object detection and instance segmentation, class-conditional image generation, and visual world-model planning. On top of this substrate, we develop a dynamic per-row mixed-precision policy that assigns stream length per token or group at matched average budget, requires no retraining, and uses the same SC hardware across schedules. Across tasks, SC remains competitive with fixed-format INT quantization at matched bit budgets, while per-row mixed precision helps maintain accuracy at lower average stream lengths. These results provide software-level feasibility evidence that SC can serve as a dense-precision substrate for fine-grained mixed-precision inference on modern vision transformers.},
   selected  = {true}
 }
 
@@ -69,18 +81,6 @@
   arxiv     = {2611.00408},
   pdf       = {https://arxiv.org/pdf/2611.00408},
   abstract  = {Smartphone applications increasingly require large language models to process long contexts, whereas high prefill latency and memory demands constrain local inference. Block-sparse attention reduces computation and memory traffic, but its irregular selections conflict with mobile NPUs' preference for large, regular tiles. Efficient execution must exploit cross-query reuse while avoiding redundant computation and preserving selections needed for accuracy. In this paper, we present TileWeave, which partitions sparse attention by this cross-query reuse: highly shared key blocks run in coarse NPU tiles, while low-reuse blocks run on the GPU only for the query blocks that selected them. In addition, we design an NPU-native pooled-key selector that keeps selection inexpensive, and a runtime that publishes GPU partials in the order the NPU consumes them and merges them in its existing output store. On RULER, HeteroSparse matches XAttention's accuracy with Qwen3-1.7B and improves it with Llama-3.2-3B-Instruct; its mean LongBench scores match XAttention as well. On Snapdragon SM8750 and SM8850 phones, it achieves 1.35--3.23× faster full-model prefill than XAttention over 1k--16k tokens and up to 1.58× faster than dense attention.}
-}
-
-@inproceedings{ni2026doublep,
-  abbr      = {ICLR},
-  title     = {Double-P: Hierarchical Top-P Sparse Attention for Long-Context LLMs},
-  author    = {Ni, Wentao and Zhang, Kangqi and Yu, Zhongming and Nelson, Oren and Lee, Mingu and Cai, Hong and Porikli, Fatih and Kim, Jongryool and Liu, Zhijian and Zhao, Jishen},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027},
-  arxiv     = {2602.05191},
-  pdf       = {https://arxiv.org/pdf/2602.05191},
-  abstract  = {As long-context inference becomes central to large language models (LLMs), attention over growing key-value caches emerges as a dominant decoding bottleneck, motivating sparse attention for scalable inference. Fixed-budget top-k sparse attention cannot adapt to heterogeneous attention distributions across heads and layers, whereas top-p sparse attention directly preserves attention mass and provides stronger accuracy guarantees. Existing top-p methods, however, fail to jointly optimize top-p accuracy, selection overhead, and sparse attention cost, which limits their overall efficiency. We present Double-P, a hierarchical sparse attention framework that optimizes all three stages. Double-P first performs coarse-grained top-p estimation at the cluster level using size-weighted centroids, then adaptively refines computation through a second top-p stage that allocates token-level attention only when needed. Across long-context benchmarks, Double-P consistently achieves near-zero accuracy drop, reducing attention computation overhead by up to 1.8x and delivers up to 1.3x end-to-end decoding speedup over state-of-the-art fixed-budget sparse attention methods.},
-  selected  = {true}
 }
 
 @article{you2026frontierphysics,

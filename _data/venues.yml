@@ -1,18 +1,68 @@
 # Badge colors for the "abbr" field of entries in _bibliography/papers.bib.
+# One color per venue category; to add a venue, copy a line from its category.
+# Categories in display order (papers.bib lists entries in this order too):
+#   Architecture  #1f4e79 (blue)
+#   Systems       #e65100 (orange)
+#   EDA / VLSI    #2e7d32 (green)
+#   AI / ML       #6a1b9a (purple)
+#   arXiv         #b31b1b (red)
+
+# Architecture
+"ISCA":
+  color: "#1f4e79"
+"MICRO":
+  color: "#1f4e79"
 "HPCA":
   color: "#1f4e79"
+"ASPLOS":
+  color: "#1f4e79"
 
-"MICRO":
-  color: "#2e7d32"
-
-"ICCAD":
-  color: "#00695c"
-
-"NeurIPS":
-  color: "#6a1b9a"
-
-"ICLR":
+# Systems
+"OSDI":
+  color: "#e65100"
+"SOSP":
+  color: "#e65100"
+"NSDI":
+  color: "#e65100"
+"EuroSys":
+  color: "#e65100"
+"ATC":
+  color: "#e65100"
+"FAST":
+  color: "#e65100"
+"MLSys":
   color: "#e65100"
 
+# EDA / VLSI
+"DAC":
+  color: "#2e7d32"
+"ICCAD":
+  color: "#2e7d32"
+"DATE":
+  color: "#2e7d32"
+"ASP-DAC":
+  color: "#2e7d32"
+"ISSCC":
+  color: "#2e7d32"
+"VLSI":
+  color: "#2e7d32"
+"TCAD":
+  color: "#2e7d32"
+
+# AI / ML
+"NeurIPS":
+  color: "#6a1b9a"
+"ICLR":
+  color: "#6a1b9a"
+"ICML":
+  color: "#6a1b9a"
+"CVPR":
+  color: "#6a1b9a"
+"ACL":
+  color: "#6a1b9a"
+"AAAI":
+  color: "#6a1b9a"
+
+# Preprints
 "arXiv":
   color: "#b31b1b"
