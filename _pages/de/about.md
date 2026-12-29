@@ -10,10 +10,10 @@ subtitle: Doktorand, <a href='https://engineering.purdue.edu/ECE'>Elmore Family 
 
 profile:
   align: right
-  image: prof_pic.png
+  image: prof_pic_grand_canyon.jpg
   image_circular: false
   more_info: >
-    <p>Aufgenommen in Chicago, IL</p>
+    <p>Aufgenommen am Grand Canyon</p>
 
 # The about layout prints English headings for these sections, so they are written out below instead.
 selected_papers: false

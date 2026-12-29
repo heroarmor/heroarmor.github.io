@@ -10,10 +10,10 @@ subtitle: Ph.D. Student, <a href='https://engineering.purdue.edu/ECE'>Elmore Fam
 
 profile:
   align: right
-  image: prof_pic.png
+  image: prof_pic_grand_canyon.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
-    <p>Shot in Chicago, IL</p>
+    <p>Shot at the Grand Canyon, AZ</p>
 
 # Selected papers and social icons are written out at the end of this page instead of by the
 # layout, so the visitor map can sit below them (same structure as _pages/de/about.md).
